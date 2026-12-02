@@ -1,0 +1,2 @@
+https://deb.debian.org/debian/pool/main/p/pasmo/pasmo_0.5.3.orig.tar.gz
+Archive SHA-256: db3c41cac16df5966fcca4719bb218af78224de13785b222d1d8e292fc87f1eb

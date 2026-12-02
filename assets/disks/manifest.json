@@ -1,0 +1,44 @@
+[
+  {
+    "file": "stock-1987.d64",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/demodisks/c128/cpm.system.622-3282252.d64.gz",
+    "sha256": "89a12f44fe1dc899153f835aec6e5759601f8c9b90c0ba0dff286558b3f7fe45",
+    "size": 174848
+  },
+  {
+    "file": "stock-1581.d81",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/demodisks/c128/cpm.622-5002336.d81.gz",
+    "sha256": "5d803c0222f15cac76a6cfd7a2f15c2db13a99a5489cf1a0ebfb26a024b58819",
+    "size": 819200
+  },
+  {
+    "file": "zpm.d81",
+    "url": "https://www.zimmers.net/anonftp/pub/cpm/sys/c128/system/Commodore_ZPM_System.d81.gz",
+    "sha256": "404d03ec390627eaec79231f6791d1ee4b7e0dbeafcbe29f3d4acd2a41df2fe5",
+    "size": 819200
+  },
+  {
+    "file": "fastcpm.d71",
+    "url": "https://github.com/csoren/c128cpm/blob/bf6a9c4498afe5ef50dce6ee124b65a02b75c117/releases/cpmfast.d71",
+    "sha256": "4fe26b753c1d48364b2a8f4210bb0ad6d771532037d461743836c115554937a1",
+    "size": 349696
+  },
+  {
+    "file": "stock-1985.d64",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/demodisks/c128/cpm.system.622-580745.d64.gz",
+    "sha256": "49ff87df4f0a4502d34144f1ac9c6ee4616baad9a1035efcacd0b7490e310cf2",
+    "size": 174848
+  },
+  {
+    "file": "stock-german-1986.d64",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/demodisks/c128/cpm.system.german-1986.d64.gz",
+    "sha256": "43cb46c4ae97eb8f36109f0c4627b1b98a83e800a3251ad8396f5907da7af605",
+    "size": 174848
+  },
+  {
+    "file": "integrated.d71",
+    "url": "c128-cpm production BIOS at 2ee0723; frozen reference, no runtime dependency",
+    "sha256": "92afd48f755569efe889a11f3b79e388d484de33f25743fafc8e64cff500334e",
+    "size": 349696
+  }
+]

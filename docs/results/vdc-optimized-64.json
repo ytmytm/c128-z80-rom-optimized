@@ -1,0 +1,44 @@
+{
+  "vdc_kib": 64,
+  "original": false,
+  "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+  "disk": "FastCPM D81 packed from the frozen D71",
+  "timings": [
+    {
+      "operation": "ESC T",
+      "mean_cycles": 4360.59375
+    },
+    {
+      "operation": "ESC Y",
+      "mean_cycles": 18121.125
+    },
+    {
+      "operation": "ESC R",
+      "mean_cycles": 11676.90625
+    },
+    {
+      "operation": "ESC E",
+      "mean_cycles": 22808.1875
+    },
+    {
+      "operation": "LF",
+      "mean_cycles": 14158.5
+    },
+    {
+      "operation": "ESC Q",
+      "mean_cycles": 6248.96875
+    },
+    {
+      "operation": "planar copy",
+      "mean_cycles": 9351.0
+    },
+    {
+      "operation": "interleaved copy",
+      "mean_cycles": 8663.34375
+    }
+  ],
+  "emulator": "Z64K v3",
+  "emulator_sha256": "2bbb8276ae1580bf42c0649d3102600c42ed7ea10e17eca5c4f4036a7ccbe0a4",
+  "machine": "PAL C128, 80-column VDC",
+  "samples_per_operation": 32
+}

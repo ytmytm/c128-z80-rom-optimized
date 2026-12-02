@@ -1,0 +1,44 @@
+[
+  {
+    "file": "basiclo.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/basic-4000.318018-04.bin",
+    "sha256": "ccb0d516219f12857fef3ae7409fff072e47b9480d7eafb5eea7e0b188c958f5",
+    "size": 16384
+  },
+  {
+    "file": "basichi.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/basic-8000.318019-04.bin",
+    "sha256": "121b7c7f15f9b72e83f293f8fb3c4686730ee02359cea71d18a72c6f489cd2d7",
+    "size": 16384
+  },
+  {
+    "file": "chargen.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/characters.390059-01.bin",
+    "sha256": "f08d8f525b44f5cbb3f5776739fcdff737886e1813f1eb7a20aedb128db1d4a8",
+    "size": 8192
+  },
+  {
+    "file": "basic64.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/basic.901226-01.bin",
+    "sha256": "89878cea0a268734696de11c4bae593eaaa506465d2029d619c0e0cbccdfa62d",
+    "size": 8192
+  },
+  {
+    "file": "kernal64.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/kernal.901227-03.bin",
+    "sha256": "83c60d47047d7beab8e5b7bf6f67f80daa088b7a6a27de0d7e016f6484042721",
+    "size": 8192
+  },
+  {
+    "file": "1571.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/drives/new/1571/1571-rom.310654-05.bin",
+    "sha256": "1fd73459b54a72a737609a879c283645acc37835de2c121633153db9fac81d45",
+    "size": 32768
+  },
+  {
+    "file": "1581.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/drives/new/1581/1581-rom.318045-02.bin",
+    "sha256": "8f689277f36be357f5f105e6e606c35c42e73c581cdeec14b58f31850dfbcfcb",
+    "size": 32768
+  }
+]

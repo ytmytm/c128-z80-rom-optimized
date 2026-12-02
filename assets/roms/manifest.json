@@ -1,0 +1,210 @@
+[
+  {
+    "file": "complete.252343-04.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.252343-04.bin",
+    "size": 32768,
+    "sha256": "af7bbe0e1ecc83f3c76118cd808e85084d8765434a550380093cb74675befd0e",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.318023-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.318023-02.bin",
+    "size": 32768,
+    "sha256": "52d2eb4b8d07067a3a8d2df375d41c204d1fd6f444365830b0bab19fc897479b",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.danish.318082-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.danish.318082-01.bin",
+    "size": 32768,
+    "sha256": "16a9dd89da77ea424e772b0b6eb4a174a14815274ba48b736a1fa588ade0d7a1",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.french.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.french.bin",
+    "size": 32768,
+    "sha256": "ff7a75ad4f0216c2c5f45fc9d7fe0678f264e2c3ce72fe7c680143d4096c3d1d",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.german.318077-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.german.318077-01.bin",
+    "size": 32768,
+    "sha256": "b7074fc726dfc283b67f726e0cfa84218b1919f2f096c5d08d33abe14f5b4162",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.german.318077-03.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.german.318077-03.bin",
+    "size": 32768,
+    "sha256": "1fc6cc2b3452f6cb6bb608845dec746f8fa21f7f5061f885fc8281d05de4e5d1",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.italian.318079-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.italian.318079-01.bin",
+    "size": 32768,
+    "sha256": "6e8c062cbc7a40ef4d436693e4e9da69586549d7d1357e4068dec132550c3223",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.norwegian.318083-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.norwegian.318083-01.bin",
+    "size": 32768,
+    "sha256": "410c7d8c20e8816ab7086dd92a69022b22490394e116974cff35b2d0b89bca77",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.spanish.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.spanish.bin",
+    "size": 32768,
+    "sha256": "2a6123c8c2c839fbda7e30061c115a81e312a6273754a361f4026db056181509",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.swedish.318034-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.swedish.318034-01.bin",
+    "size": 32768,
+    "sha256": "89d32c3a5c13cded89207a9e86d998158b00bf0a09663070ecc5524501045b74",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "complete.swiss.318081-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/complete.swiss.318081-01.bin",
+    "size": 32768,
+    "sha256": "d4795250c70f395f1d1541969799c5b0d434645883346e8c36e4fd422d9006a9",
+    "z80_offset": 20480,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.318020-03.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.318020-03.bin",
+    "size": 16384,
+    "sha256": "dcb17b5ce33c2490005b5d0f2a4d767ae56e8ab7ed41d6aa20c43173449e4786",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.318020-04.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.318020-04.bin",
+    "size": 16384,
+    "sha256": "78c7363fac38b8cc940d4ce3ec106acf184770dbb3ac4f6ffcb007650d778239",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.318020-05.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.318020-05.bin",
+    "size": 16384,
+    "sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.fb.325166-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.fb.325166-02.bin",
+    "size": 16384,
+    "sha256": "af3dabebf740e3316fc86808a8fde17426ba8aa9fe10a35dc4f84c1a55d47b12",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.german.315078-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.german.315078-01.bin",
+    "size": 16384,
+    "sha256": "2434dff94bb52d1afe3e3080095b6c5f944308c0710add362112d2312b94b943",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.german.315078-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.german.315078-02.bin",
+    "size": 16384,
+    "sha256": "1cabee80e8bc20a026fb07687e894925fee0c059063e0cd6b61098bd880eadfc",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.german.315078-03.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.german.315078-03.bin",
+    "size": 16384,
+    "sha256": "a068438e6276a5a3d54cb3f0d0da74c0885b839ae501e09318885130bdbcee9f",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.german.315078-03p7.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.german.315078-03p7.bin",
+    "size": 16384,
+    "sha256": "ade95b8246da939b01c405280bc06ba552b64d5a4d6da44c469cf8d4faf464b7",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.german.U35.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.german.U35.bin",
+    "size": 16384,
+    "sha256": "ad19e367ab3dae4a45c2bdf4cb4e5559bed98c48bbcdcd20b60a174fe00fb369",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.italian.325168-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.italian.325168-02.bin",
+    "size": 16384,
+    "sha256": "78829f241d7f4807605857f0bb652de13699d413b607d1577c4f1b8cb5a18c2a",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.norwegian.325177-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.norwegian.325177-02.bin",
+    "size": 16384,
+    "sha256": "5d749c1d76dafd84441b1684b43a2393d6dfad2c11358ba9aff7ae56ff3cc170",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.swedish.325180-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.swedish.325180-02.bin",
+    "size": 16384,
+    "sha256": "07eddb933c9e62e62528856bd873eddf97e83cf74d159339e9ba58b6b67e839f",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.swedish.325189-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.swedish.325189-01.bin",
+    "size": 16384,
+    "sha256": "07eddb933c9e62e62528856bd873eddf97e83cf74d159339e9ba58b6b67e839f",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.swiss.325172-01.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.swiss.325172-01.bin",
+    "size": 16384,
+    "sha256": "7f3c16d39f29e99bab4036537cbc8681f71042bc001dffb5a856e8990b25aeaf",
+    "z80_offset": 4096,
+    "z80_sha256": "39c7656b326e4ad724ff4b50c995cb3b2b8ff9ed3bb2b4d277eb0ecd3cac062f"
+  },
+  {
+    "file": "kernal.swiss.325172-02.bin",
+    "url": "https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c128/kernal.swiss.325172-02.bin",
+    "size": 16384,
+    "sha256": "f2d60079019455107551b56c8293898755eb4932fa769b6a85996516290ec69d",
+    "z80_offset": 4096,
+    "z80_sha256": "a1ea8e79859343bb21d7a365010b93aac077b7f686d14b1a51eb9b1c2cc764de"
+  }
+]

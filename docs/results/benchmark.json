@@ -1,0 +1,160 @@
+{
+  "emulator": "x128 (VICE 3.8 SVN r44935)",
+  "machine": "PAL C128, 80-column VDC",
+  "results": [
+    {
+      "disk": "stock-1987.d64",
+      "disk_sha256": "89a12f44fe1dc899153f835aec6e5759601f8c9b90c0ba0dff286558b3f7fe45",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 3837632,
+      "terminal_cycles": 261723,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-1987.d64",
+      "disk_sha256": "89a12f44fe1dc899153f835aec6e5759601f8c9b90c0ba0dff286558b3f7fe45",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 3778228,
+      "terminal_cycles": 145654,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-1581.d81",
+      "disk_sha256": "5d803c0222f15cac76a6cfd7a2f15c2db13a99a5489cf1a0ebfb26a024b58819",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 3840748,
+      "terminal_cycles": 263176,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-1581.d81",
+      "disk_sha256": "5d803c0222f15cac76a6cfd7a2f15c2db13a99a5489cf1a0ebfb26a024b58819",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 3783468,
+      "terminal_cycles": 146166,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "zpm.d81",
+      "disk_sha256": "404d03ec390627eaec79231f6791d1ee4b7e0dbeafcbe29f3d4acd2a41df2fe5",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 3270633,
+      "terminal_cycles": 243614,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "zpm.d81",
+      "disk_sha256": "404d03ec390627eaec79231f6791d1ee4b7e0dbeafcbe29f3d4acd2a41df2fe5",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 3213446,
+      "terminal_cycles": 127000,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "fastcpm.d71",
+      "disk_sha256": "4fe26b753c1d48364b2a8f4210bb0ad6d771532037d461743836c115554937a1",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 2243350,
+      "terminal_cycles": 194986,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "fastcpm.d71",
+      "disk_sha256": "4fe26b753c1d48364b2a8f4210bb0ad6d771532037d461743836c115554937a1",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 2199494,
+      "terminal_cycles": 98127,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-1985.d64",
+      "disk_sha256": "49ff87df4f0a4502d34144f1ac9c6ee4616baad9a1035efcacd0b7490e310cf2",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 3837955,
+      "terminal_cycles": 261849,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-1985.d64",
+      "disk_sha256": "49ff87df4f0a4502d34144f1ac9c6ee4616baad9a1035efcacd0b7490e310cf2",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 3777946,
+      "terminal_cycles": 144775,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-german-1986.d64",
+      "disk_sha256": "43cb46c4ae97eb8f36109f0c4627b1b98a83e800a3251ad8396f5907da7af605",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 3838237,
+      "terminal_cycles": 261141,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "stock-german-1986.d64",
+      "disk_sha256": "43cb46c4ae97eb8f36109f0c4627b1b98a83e800a3251ad8396f5907da7af605",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 3777653,
+      "terminal_cycles": 146062,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "integrated.d71",
+      "disk_sha256": "92afd48f755569efe889a11f3b79e388d484de33f25743fafc8e64cff500334e",
+      "rom": "kernal.318020-05.bin",
+      "original_rom": true,
+      "rom_sha256": "64ed21ad31da2840aa90eab70c6ed4731f63268a1b3c5cf85273e28d6cfa6d4d",
+      "private_offset": null,
+      "console_cycles": 1732359,
+      "terminal_cycles": 175660,
+      "pip_records_verified": 68
+    },
+    {
+      "disk": "integrated.d71",
+      "disk_sha256": "92afd48f755569efe889a11f3b79e388d484de33f25743fafc8e64cff500334e",
+      "rom": "C128-U35-318020-05-Z80-optimized-16K.bin",
+      "original_rom": false,
+      "rom_sha256": "bf0816574b09cd28b4131b6121e1042dc9695b33f7a5e7e8d1dd5413fd9e11a1",
+      "private_offset": null,
+      "console_cycles": 1685453,
+      "terminal_cycles": 81261,
+      "pip_records_verified": 68
+    }
+  ]
+}

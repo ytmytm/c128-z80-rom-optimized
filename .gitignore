@@ -1,0 +1,4 @@
+/build/
+/private-roms/
+__pycache__/
+*.pyc
