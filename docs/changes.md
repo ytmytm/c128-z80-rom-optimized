@@ -557,6 +557,87 @@ The old setup overhead is nine copies × 47 T plus two fills × 44 T = **511 T**
 
 The interpreter plus data occupies **89 bytes instead of 130**, freeing **41 bytes** in the existing ROM window for the stream driver. The dispatcher occupies five spare bytes in the block-copy slot. Including that dispatcher, the font representation uses 94 bytes in total, 36 fewer than the original; the 41 bytes recovered in the original slot remain contiguous for the stream routines. All 8,192 resulting font bytes match the original construction. No font-initialization speedup is claimed.
 
+## Experiments not shipped and failed assumptions
+
+The history records several different outcomes: a working experiment that would change the compatibility contract, a correct optimization with negligible workload benefit, an unimplemented design, and a reproduced bug. They should not all be described as “failed optimizations.”
+
+Most of the original ROM experiments were committed together in **c128-cpm `057b7a875ca2536949b3d9b2bd53921a90f3f98b`**, rather than as one commit per attempted variant. Its [investigation record](https://github.com/ytmytm/c128-cpm/blob/057b7a875ca2536949b3d9b2bd53921a90f3f98b/docs/z80-rom.md) and [renderer/VRAM checks](https://github.com/ytmytm/c128-cpm/tree/057b7a875ca2536949b3d9b2bd53921a90f3f98b/tests/z64k) preserve the evidence. The standalone repository imported that material in `1ec573f9d0cff371419ad675b4cf718976eda28c`. Its local [historical record](z80-rom.md) and test sources make the reasoning available without the old checkout. No separately committed failing implementation is claimed for proposals documented only as analysis.
+
+| Idea or assumption | Recorded outcome | Release decision |
+| --- | --- | --- |
+| Interleave character and attribute rows | Correct rendered pixels and VRAM moves in Z64K; a modest raw-copy gain | Retain as research; preserve the standard layout |
+| Scroll by changing the display origin | Design analysis; no completed implementation or timing in the recorded history | Defer because ROM and disk BIOS need coordinated changes |
+| Insert with one forward overlapping copy | Rejected by overlap analysis; no separately committed failing prototype | Stage the suffix in scratch VRAM before moving it right |
+| Assume fill always finishes, or trust the old repair loop | Injected short fill reproduced uncorrected cells in the earlier display ROM | Keep verification and fix the repair port |
+| Faster GCR translation guarantees faster file reads | Isolated service improved; measured file reads barely changed | Keep the experimental overlay out of the shipped ROM |
+| Repairing four Z80 bytes makes the Swiss revision 02 dump usable | Boot still fails with an unoptimized canonical Z80 window | Quarantine the dump; ship valid Swiss revision 01 |
+
+### Interleaved rows: the VDC worked, existing software assumptions did not fit
+
+The prototype used the following physical organization:
+
+| Address calculation / register | Standard planar layout | Interleaved layout |
+| --- | --- | --- |
+| Character at column x, row y | `80*y + x` | `160*y + x` |
+| Attribute at column x, row y | `$0800 + 80*y + x` | `160*y + x + 80` |
+| Display start, R12/R13 | `$0000` | `$0000` |
+| Attribute start, R20/R21 | `$0800` | `$0050` |
+| Row increment, R27 | `0` | `80` |
+| Status-row characters / attributes | `$0780` / `$0F80` | `$0F00` / `$0F50` |
+
+R1 stays at 80 displayed cells. In the interleaved layout each display stream fetches 80 bytes and skips another 80, so both streams advance by 160 bytes per row. All 25 rows fit below `$0FA0`; this does not itself overwrite the font at `$2000`.
+
+The committed guest writes patterned characters and attributes and compares the **actual rendered VDC pixels**, not just a readable character dump. Planar and interleaved images matched on both 16 KiB and 64 KiB Z64K configurations. Setting R27 back to zero while retaining interleaved data deliberately produced a different image: that was a negative control proving the test could detect a wrong stride, not evidence that the correctly configured interleave failed. The [guest](../tests/z64k/vdc.asm), [renderer probe](../tests/z64k/VdcProbe.java) and [host checks](../tests/z64k/vdc.py) remain in the repository.
+
+Historical measurements in `057b7a8` compared **equally batched raw copies**, using mean CIA2 cycles over 32 calls:
+
+| Copy of 23 retained user rows | 16 KiB VDC | 64 KiB VDC |
+| --- | ---: | ---: |
+| Planar: two spans of 1,840 bytes | 9,472 | 9,414 |
+| Interleaved: one span of 3,680 bytes | 8,818 | 8,848 |
+| Reduction for this copy only | 6.9% | 6.0% |
+
+The planar operation issues 16 transfer counts; the interleaved operation needs 15 and only one source/destination setup. These historical figures exclude BDOS, cursor handling and final-row clearing. They are not stock-system printout or complete-scroll speedups; current benchmark results are separately recorded in [performance.md](performance.md).
+
+The obstacle was the software contract. Changing R27 does not translate CPU-supplied VDC addresses. The unchanged ROM still calculates `row*80`, derives attributes with `+$0800`, and uses planar byte ranges for erase, insertion and scrolling. Under an interleaved scanout those operations would address the wrong cells. The disk BIOS also saves, restores and writes status characters at `24*80 + column`; its printer dump reads a linear 2,000-character region. Public absolute-VRAM services and direct-port programs can expose these physical addresses too. Using BDOS console output does not hide the fixed addresses inside its BIOS implementation.
+
+A complete interleaved implementation would therefore need new ROM address calculations and block/fill paths, a changed status-line implementation in [CX80](../archive/callers/CX80.ASM), a changed printer-dump path in [CXKEY](../archive/callers/CXKEY.ASM), and a defined treatment of absolute VRAM access. The committed prototype established display correctness and raw-copy timing; it did **not** establish that an unchanged stock CP/M BIOS could use an interleaved replacement ROM. The release instead takes most of the available setup savings by batching transfers in the original planar layout.
+
+### Moving the display origin: promising design, no timed implementation
+
+Advancing display R12/R13 and attribute R20/R21 by 80 could avoid copying the retained rows on most full-screen scrolls. It still needs to clear the new last user row, reproduce the status row at its new physical address, update the cursor, and compact the window when a plane fills. Deleting a line in the middle still needs a copy.
+
+The proposed two 8 KiB planes consume **all 16 KiB VRAM**, overlapping the CP/M font region `$2000–$3FFF`. The recorded alternative uses two 4 KiB planes below the font and relocates insert scratch to their ends. With 2,000 visible bytes and 80 bytes reserved for scratch per plane, 25 origin increments fit before compaction; a 64 KiB VDC has more room. Those are capacity calculations, not measured performance.
+
+As with interleaving, hardware scanout registers do not update the ROM's absolute addresses, BIOS status operations or printer dump. Both ROM and BIOS would need a shared origin convention and compatible absolute-access semantics. The history contains this design analysis, not a completed failing or successful full-system prototype. The standalone ROM's existing-disk compatibility goal favors the measured planar-copy implementation. [Original analysis and required BIOS changes](z80-rom.md#scrolling-by-moving-the-display-origin)
+
+### One-copy right insertion: forward overlap destroys unread source bytes
+
+For a suffix `ABCDE`, a forward copy from its first byte to the next byte writes A over B before B is read. Continuing repeats the overwritten byte instead of shifting the original suffix. The source and destination overlap whenever more than one cell is shifted. This was an overlap argument recorded with the implementation, not a measured failed prototype with its own commit.
+
+The shipped [insert routine](../patches/insert.asm) copies into offscreen scratch, then back to the destination. A one-byte suffix is disjoint and can use one copy; the rightmost column only needs a blank. The 80-column regression also exposed the original ROM's premature attribute blanking and checks that the replacement preserves the shifted attributes. [Insert history and column-by-column results](z80-rom.md#inserting-a-character-with-vdc-block-copy)
+
+### Short fills: an emulator's normal success did not validate the fallback
+
+Commodore's source has a `fixed$8563` switch, archived as false, to bypass fill-end verification on hardware assumed not to need it. Removing that check would discard support for incomplete fills. Successful ordinary fills cannot exercise this fallback.
+
+The historical regression instead forces each plane's update pointer three bytes short and poisons those missing cells. The earlier display ROM left `$5A` at `$036D` instead of a space in the VICE probe; a Z64K injected-short-fill probe also left `$52` there. The fallback existed but did not repair the cells: after selecting `$D601` in BC, it executed POP BC, replacing the port address with saved fill/attribute values. Its OUT therefore went to the wrong port.
+
+The release retains verification and restores the fill byte into A while BC continues to address the VDC data port. Tests verify all missing cells and surrounding memory. This was a reproduced correctness failure, not a reason to remove the early-VDC workaround. The code comparison is in [section 5](#5-fill-completion-cheaper-readback-and-correct-repair-port-088f); the original test record is [preserved here](z80-rom.md#block-copy-and-fill-in-the-80-column-console).
+
+### GCR translation: a faster routine was not a useful file-I/O improvement
+
+The retained [GCR overlay](../patches/gcr.asm) selects the zone's skew table during track classification and switches division from 16-bit subtraction to 8-bit subtraction when possible. The regression checks all 1,360 logical sector translations, caller-visible registers, track/sector values and side offsets. It was not rejected for incorrect translation.
+
+In the original PAL VICE 3.8 r44935 experiment, 1,360 calls took **480,611 → 419,971 cycles**, a **12.62%** reduction including identical loop overhead. Yet the first measured file read saved only **78 cycles**, and the repeated read differed by **one cycle**. The baseline, integrated BIOS and true-drive 1571 workload were identical within each pair. The isolated arithmetic improvement did not translate into a meaningful file-read gain in that workload.
+
+The experiment remains reproducible through `make test-runtime`, but `make public` includes only the VDC, insert and block overlays. No file-I/O speedup is advertised for this unshipped patch. [Original measurements and complete-path comparison](z80-rom.md#two-further-in-place-experiments)
+
+### Swiss revision 02: repairing the Z80 window was insufficient
+
+The standalone import commit `1ec573f` records the quarantine decision. The archived Swiss `325172-02` contains four one-bit errors in its Z80 window, including `CPM+.SYS` becoming `BPM+.SYS` and an OUT becoming IN. Replacing the complete window with canonical **unoptimized** code still failed to reach the BIOS entry, as did the optimized window. Thus the surrounding native ROM could not be certified by correcting those four bytes alone. The raw input and a diagnostic reconstruction are retained, but this container is excluded from release. Valid Swiss revision 01 is supplied. [Negative-control outcome and compatibility limits](compatibility.md#excluded-swiss-dump)
+
+
 ## Preserved interface and provenance
 
 These are local project optimizations of Commodore's implementation, migrated from c128-cpm revision `2ee0723`. FastCPM and ZPM provide independent compatibility fixtures, rather than the origin of these ROM patches. Build assertions retain the original reset/loader, public entries and the CPU-switch template at `$0EE5–$0F03` and its RAM destinations. Original source reconstruction, authorship and archive URLs are documented in [provenance.md](provenance.md); compatibility and test coverage are in [compatibility.md](compatibility.md).
