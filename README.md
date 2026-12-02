@@ -1,5 +1,7 @@
 # C128 Z80 ROM Optimized
 
+[![Build ROMs and release](https://github.com/ytmytm/c128-z80-rom-optimized/actions/workflows/continuous-integration.yml/badge.svg)](https://github.com/ytmytm/c128-z80-rom-optimized/actions/workflows/continuous-integration.yml) · [Download release ROMs](https://github.com/ytmytm/c128-z80-rom-optimized/releases/latest)
+
 Faster 80-column CP/M terminal services in the original Commodore 128 Z80 ROM, with the original reset, loader and public interface preserved. These changes work with existing CP/M disks; rebuilding the operating system is unnecessary.
 
 The release provides **25 regional ROM images: fourteen 16 KiB U35 images and eleven 32 KiB combined U32 images**. Select the socket, language and revision matching your machine. The filename retains the source part number; [the catalogue](docs/rom-catalogue.md) links every input and records the one excluded dump. Only the embedded 4 KiB Z80 region changes. The editor, native KERNAL, C64 ROM and regional behavior outside that window retain their original bytes.
@@ -33,6 +35,8 @@ make verify          # reconstruct original sources; check unchanged bytes and A
 make test            # 175 ROM/OS compatibility cases, requires x128
 make release         # public ZIP, requires a matching successful compatibility report
 ```
+
+GitHub Actions builds and verifies the public ROMs on pushes to `main` and pull requests. It runs the complete compatibility matrix, detailed runtime checks, and Z64K VDC tests using the hash-pinned emulator download. Tags such as `v0.1.0` publish the verified 16/32 KiB binaries, manifest, SHA-256 sums and ZIP automatically. Private inputs are absent from CI, and neither private outputs nor quarantined images enter its release artifact.
 
 Public binaries, source mapping and SHA-256 sums are in `build/public/`; the ZIP is in `build/release/`. A 16 KiB image is a U35 replacement, and a 32 KiB image is a combined ROM for the corresponding U32 machine. These are raw chip contents; choose the layout appropriate to the board or ROM adapter. No 64 KiB image is published.
 

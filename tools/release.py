@@ -1,8 +1,16 @@
 """Package the verified public allowlist; never scan build/private or quarantine."""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import zipfile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--version', default='0.1.0')
+args = parser.parse_args()
+if not re.fullmatch(r'\d+\.\d+\.\d+', args.version):
+    parser.error('version must have the form major.minor.patch')
 
 root = Path(__file__).resolve().parents[1]
 public = root / 'build/public'
@@ -22,7 +30,7 @@ for rom in roms:
             raise SystemExit(f"Run make test: missing current result for {rom['file']} / {disk['file']}")
 release = root / 'build/release'
 release.mkdir(exist_ok=True)
-target = release / 'c128-z80-rom-optimized-0.1.0.zip'
+target = release / f'c128-z80-rom-optimized-{args.version}.zip'
 with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as out:
     for rom in roms:
         out.write(public / rom['file'], rom['file'])
@@ -30,7 +38,7 @@ with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as out:
         out.write(public / name, name)
     for name in ('RELEASE-NOTES.md', 'THIRD-PARTY.md'):
         out.write(root / name, name)
-    out.writestr('README.md', '''# C128 Z80 ROM Optimized 0.1.0
+    out.writestr('README.md', f'''# C128 Z80 ROM Optimized {args.version}
 
 25 public images: 14 x 16 KiB U35 and 11 x 32 KiB U32.
 Choose the socket, regional variant and revision matching your machine.

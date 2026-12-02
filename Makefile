@@ -5,12 +5,13 @@ X128 ?= x128
 export X128
 Z64K_JAR ?= build/Z64K.jar
 PRIVATE_ROM64 ?= private-roms/C128-kernal-mine-64k.BIN
+VERSION ?= 0.1.0
 
 .PHONY: all tools public private release verify test test-runtime test-z64k benchmark benchmark-z64k test-private help clean
 all: public private
 help:
 	@echo 'make              Build every public 16/32 KiB ROM and private 64 KiB if present'
-	@echo 'make release      Package only public ROMs, hashes, provenance and release notes'
+	@echo 'make release      Package only public ROMs, hashes, provenance and release notes (VERSION=0.1.0)'
 	@echo 'make verify       Reassemble original CXROM with MAC and verify every ROM boundary'
 	@echo 'make test         Test every public ROM with stock CP/M, FastCPM and ZPM under VICE'
 	@echo 'make benchmark    Compare original/optimized ROM on the same CP/M workloads'
@@ -38,7 +39,7 @@ public: tools
 private: public
 	python3 -B tools/build_roms.py --private "$(PRIVATE_ROM64)"
 release: public
-	python3 -B tools/release.py
+	python3 -B tools/release.py --version "$(VERSION)"
 verify: public
 	python3 -B tools/verify_cxrom.py
 	python3 -B tools/build_roms.py --verify

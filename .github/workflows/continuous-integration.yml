@@ -1,0 +1,114 @@
+name: Build ROMs and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Install build and emulator dependencies
+        run: |
+          sudo add-apt-repository --yes multiverse
+          sudo apt-get update
+          sudo apt-get install --yes build-essential binutils libncurses-dev python3-pil vice xvfb xauth
+
+      - name: Select release version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" = tag ]; then
+            echo "VERSION=${REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo 'VERSION=0.1.0' >> "$GITHUB_ENV"
+          fi
+
+      - name: Build public ROMs and reconstruct original CXROM
+        run: make all verify
+
+      - name: Test every public ROM and detailed runtime paths
+        run: xvfb-run -a make test test-runtime benchmark
+
+      - name: Download verified Z64K test runtime
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 120 \
+            https://www.z64k.com/resources/version3/Z64K.jar --output build/Z64K.jar
+          echo '2bbb8276ae1580bf42c0649d3102600c42ed7ea10e17eca5c4f4036a7ccbe0a4  build/Z64K.jar' | sha256sum --check
+
+      - name: Test VDC pixels, transfers and short-fill recovery
+        run: xvfb-run -a make benchmark-z64k
+
+      - name: Package verified public ROMs
+        run: |
+          make release
+          mkdir -p "$RUNNER_TEMP/rom-release"
+          cp build/public/*.bin build/public/SHA256SUMS build/public/manifest.json \
+            build/release/*.zip build/release/*.zip.sha256 RELEASE-NOTES.md "$RUNNER_TEMP/rom-release/"
+          cd "$RUNNER_TEMP/rom-release"
+          sha256sum --check SHA256SUMS
+          sha256sum --check ./*.zip.sha256
+
+      - name: Archive public release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: c128-z80-rom-optimized
+          path: ${{ runner.temp }}/rom-release/
+          if-no-files-found: error
+
+      - name: Archive verification reports and VDC screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: |
+            build/compatibility.json
+            build/benchmark.json
+            build/vdc-*/*.json
+            build/vdc-*/*.png
+            build/failures/*/vice.log
+            build/failures/*/monitor
+          if-no-files-found: ignore
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: c128-z80-rom-optimized
+          path: rom-release
+
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          cd rom-release
+          sha256sum --check SHA256SUMS
+          sha256sum --check ./*.zip.sha256
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" ./*.bin SHA256SUMS manifest.json ./*.zip ./*.zip.sha256 --clobber
+          else
+            gh release create "$RELEASE_TAG" ./*.bin SHA256SUMS manifest.json ./*.zip ./*.zip.sha256 \
+              --verify-tag --title "C128 Z80 ROM Optimized $RELEASE_TAG" --notes-file RELEASE-NOTES.md
+          fi
