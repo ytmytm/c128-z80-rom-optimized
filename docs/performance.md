@@ -1,5 +1,11 @@
 # Performance
 
+The ROM improves **terminal editing much more than ordinary character output**. Against the original Commodore ROM, the 16 KiB VDC test inserts a character in 6,358.8 instead of 28,316.4 CIA cycles (**4.45× throughput**) and scrolls in 14,070.2 instead of 19,925.6 cycles (**1.42×**). The complete stock CP/M BDOS print workload saves **1.55%**. The different workloads and baselines are identified below.
+
+The companion [technical comparison](changes.md) shows the original and replacement instructions side by side, with T-state comments and an explanation of every shipped change.
+
+Percentages are **time/cycle reductions**, `(original − optimized) / original × 100`. A **time factor** is `optimized / original`: 1.000 is unchanged and lower is faster. A **throughput factor** is `original / optimized`: higher is faster. These quantities should not all be called “percent faster.”
+
 ## Complete console path: original vs optimized ROM
 
 The primary baseline is the **unmodified official Commodore CP/M 3.0 May 1987 disk** (`stock-1987.d64`, disk 622-3282252), with original 318020-05 U35. The compared run uses exactly the same OS, drive, firmware and guest, replacing only the Z80 ROM window. This measures the ROM contribution independently of disk-BIOS improvements.
@@ -24,14 +30,31 @@ The additional FastCPM, ZPM and integrated rows are secondary compatibility/perf
 
 Z64K v3 JAR SHA-256 `2bbb8276ae1580bf42c0649d3102600c42ed7ea10e17eca5c4f4036a7ccbe0a4`, PAL C128, 80 columns, FastCPM booted from the generated 1581 D81. Each cell below is the mean of 32 calls, measured with the guest CIA2 timer. It includes BDOS dispatch, cursor handling and final-row clearing, with interrupts enabled. The original and optimized canonical 318020-05 ROMs use identical workloads. These are secondary FastCPM measurements, not official stock-system headline figures. Interrupt phase and device READY waits cause small run-to-run variation.
 
-| Operation | 16 KiB VDC: original → optimized cycles | Fewer cycles | 64 KiB VDC: original → optimized cycles | Fewer cycles |
-| --- | --- | --- | --- | --- |
-| ESC T | 4,704.9 → 4,443.5 | 5.56% | 4,673.9 → 4,360.6 | 6.70% |
-| ESC Y | 19,561.7 → 18,265.8 | 6.62% | 19,631.7 → 18,121.1 | 7.69% |
-| ESC R | 15,901.7 → 11,777.3 | 25.94% | 15,836.6 → 11,676.9 | 26.27% |
-| ESC E | 27,492.1 → 22,667.2 | 17.55% | 27,444.8 → 22,808.2 | 16.89% |
-| LF | 19,925.6 → 14,070.2 | 29.39% | 19,703.0 → 14,158.5 | 28.14% |
-| ESC Q | 28,316.4 → 6,358.8 | 77.54% | 28,188.9 → 6,249.0 | 77.83% |
+### 16 KiB VDC
+
+| Operation | Original cycles | Optimized cycles | Fewer cycles | Time factor | Throughput |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ESC T — clear line tail | 4,704.9 | 4,443.5 | 5.56% | 0.944 | 1.06× |
+| ESC Y — clear user screen | 19,561.7 | 18,265.8 | 6.62% | 0.934 | 1.07× |
+| ESC R — delete line (row 10) | 15,901.7 | 11,777.3 | 25.94% | 0.741 | 1.35× |
+| ESC E — insert line (row 10) | 27,492.1 | 22,667.2 | 17.55% | 0.825 | 1.21× |
+| LF — scroll at bottom row | 19,925.6 | 14,070.2 | 29.39% | 0.706 | 1.42× |
+| ESC Q — insert character (column 7) | 28,316.4 | 6,358.8 | 77.54% | 0.225 | 4.45× |
+| **Six-command sum** | **115,902.4** | **77,582.9** | **33.06%** | **0.669** | **1.49×** |
+
+### 64 KiB VDC
+
+| Operation | Original cycles | Optimized cycles | Fewer cycles | Time factor | Throughput |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ESC T — clear line tail | 4,673.9 | 4,360.6 | 6.70% | 0.933 | 1.07× |
+| ESC Y — clear user screen | 19,631.7 | 18,121.1 | 7.69% | 0.923 | 1.08× |
+| ESC R — delete line (row 10) | 15,836.6 | 11,676.9 | 26.27% | 0.737 | 1.36× |
+| ESC E — insert line (row 10) | 27,444.8 | 22,808.2 | 16.89% | 0.831 | 1.20× |
+| LF — scroll at bottom row | 19,703.0 | 14,158.5 | 28.14% | 0.719 | 1.39× |
+| ESC Q — insert character (column 7) | 28,188.9 | 6,249.0 | 77.83% | 0.222 | 4.51× |
+| **Six-command sum** | **115,478.9** | **77,374.3** | **33.00%** | **0.670** | **1.49×** |
+
+The sum includes one mean call to each of the six listed operations. It is an equally weighted synthetic mix, not a prediction for every application. The original columns use the unmodified 318020-05 ROM; the OS remains FastCPM for both columns.
 
 ESC T clears the line tail; ESC Y clears the user screen; ESC R deletes a line; ESC E inserts a line; LF at the bottom scrolls; ESC Q inserts a character. The original insert-character test explicitly expects its known misplaced attribute. The optimized ROM preserves the intended shifted attributes, so that comparison includes a correctness fix.
 

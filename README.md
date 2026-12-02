@@ -4,7 +4,23 @@ Faster 80-column CP/M terminal services in the original Commodore 128 Z80 ROM, w
 
 The release provides **25 regional ROM images: fourteen 16 KiB U35 images and eleven 32 KiB combined U32 images**. Select the socket, language and revision matching your machine. The filename retains the source part number; [the catalogue](docs/rom-catalogue.md) links every input and records the one excluded dump. Only the embedded 4 KiB Z80 region changes. The editor, native KERNAL, C64 ROM and regional behavior outside that window retain their original bytes.
 
-Measured against the unmodified Commodore ROM on the official May 1987 CP/M 3.0 D64, the patch reduces a 1,024-character BDOS console workload by **1.55%** and a mixed terminal-editing workload by **44.35%** in VICE. These are ROM-only gains. [Measurements and their limits](docs/performance.md)
+## What gets faster
+
+The largest gains are in **editing and scrolling on the 80-column VDC screen**. Existing programs benefit through the CP/M terminal interface:
+
+| Workload | Measured reduction in cycles | Throughput vs. original ROM |
+| --- | ---: | ---: |
+| Print 1,024 characters through BDOS, official May 1987 CP/M | **1.55%** | **1.016×** |
+| Mixed terminal editing, same official CP/M | **44.35%** | **1.80×** |
+| Clear user screen, VDC 16/64 KiB | **6.62–7.69%** | **1.07–1.08×** |
+| Scroll up one line, VDC 16/64 KiB | **28.14–29.39%** | **1.39–1.42×** |
+| Delete line, VDC 16/64 KiB | **25.94–26.27%** | **1.35–1.36×** |
+| Insert line, VDC 16/64 KiB | **16.89–17.55%** | **1.20–1.21×** |
+| Insert character, VDC 16/64 KiB | **77.54–77.83%** | **4.45–4.51×** |
+
+Every comparison uses the unmodified Commodore ROM as its baseline. The first two rows use official CP/M in VICE; the individual VDC commands use FastCPM in Z64K, averaging 32 calls. The ranges cover the two VDC memory configurations, not all cursor positions. These are terminal workload gains; they do not imply the same gain for computation or disk I/O.
+
+[Performance report: cycles before/after, time factors and reproduction](docs/performance.md) · [Technical changes: original/optimized code side by side, instruction cycles and explanations](docs/changes.md)
 
 ## Build and release
 
