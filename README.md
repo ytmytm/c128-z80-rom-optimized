@@ -18,9 +18,9 @@ The largest gains are in **editing and scrolling on the 80-column VDC screen**. 
 | Insert line, VDC 16/64 KiB | **16–17%** | **1.20–1.21×** |
 | Insert character, VDC 16/64 KiB | **77%** | **4.45–4.51×** |
 
-Every comparison uses the unmodified Commodore ROM as its baseline. The first two rows use official CP/M in VICE; the individual VDC commands use FastCPM in Z64K, averaging 32 calls. The ranges cover the two VDC memory configurations, not all cursor positions. These are terminal workload gains; they do not imply the same gain for computation or disk I/O.
-
 [Performance report: cycles before/after, time factors and reproduction](docs/performance.md) · [Technical changes: original/optimized code side by side, instruction cycles and explanations](docs/changes.md) · [Experiments not shipped and why](docs/changes.md#experiments-not-shipped-and-failed-assumptions)
+
+Every comparison uses the unmodified Commodore ROM as its baseline. The first two rows use official CP/M in VICE; the individual VDC commands use FastCPM in Z64K, averaging 32 calls. The ranges cover the two VDC memory configurations, not all cursor positions. These are terminal workload gains; they do not imply the same gain for computation or disk I/O.
 
 ## Build and release
 
