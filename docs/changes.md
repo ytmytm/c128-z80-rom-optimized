@@ -27,21 +27,33 @@ Measured terminal-operation figures use **emulated CIA cycles**, with BDOS and i
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; ordinary path 7 + 55 = 62 T; wrap 12 T
+<td>
+
+```asm
+; ordinary path 7 + 55 = 62 T; wrap 12 T
 jr z,L06CD                     ; 12 taken / 7 not taken T
 inc a                          ; 4 T
 ld (02413h),a                  ; 13 T
 ld hl,(02411h)                 ; 16 T
 inc hl                         ; 6 T
-ld (02411h),hl                 ; 16 T</pre></td>
-<td><pre>; ordinary path 12 + 39 = 51 T; wrap 7 + 10 = 17 T
+ld (02411h),hl                 ; 16 T
+```
+
+</td>
+<td>
+
+```asm
+; ordinary path 12 + 39 = 51 T; wrap 7 + 10 = 17 T
 jr nz,advance_column           ; 12 taken / 7 not taken T
 jp $06cd                       ; 10 T
 advance_column:
 inc a                          ; 4 T
 ld ($2413),a                   ; 13 T
 inc hl                         ; 6 T
-ld ($2411),hl                  ; 16 T</pre></td>
+ld ($2411),hl                  ; 16 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -54,7 +66,10 @@ The original saves AF before reading status into A. The replacement reads status
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 80 T + 28 T per busy probe
+<td>
+
+```asm
+; 80 T + 28 T per busy probe
 wait_select_vdc:
 push af                        ; 11 T
 ld bc,0d600h                   ; 10 T
@@ -65,8 +80,14 @@ jr nc,L0949                    ; 12 taken / 7 not taken T
 pop af                         ; 10 T
 out (c),a                      ; 12 T
 inc c                          ; 4 T
-ret                            ; 10 T</pre></td>
-<td><pre>; 65 T + 29 T per busy probe
+ret                            ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; 65 T + 29 T per busy probe
 ld bc,$d600                    ; 10 T
 poll_index:
 in c,(c)                       ; 12 T
@@ -74,7 +95,10 @@ ld c,0                         ; 7 T
 jp p,poll_index                ; 10 T
 out (c),a                      ; 12 T
 inc c                          ; 4 T
-ret                            ; 10 T</pre></td>
+ret                            ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -85,15 +109,24 @@ R14/R15 hold the cursor. After writing the high byte, A already contains the fir
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 242 T, including the two 80 T callees
+<td>
+
+```asm
+; 242 T, including the two 80 T callees
 ld a,00eh                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
 out (c),h                      ; 12 T
 ld a,00fh                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
 out (c),l                      ; 12 T
-ret                            ; 10 T</pre></td>
-<td><pre>; 203 T, including 65 T and 55 T callees
+ret                            ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; 203 T, including 65 T and 55 T callees
 ld a,14                        ; 7 T
 write_vdc_pair:
 call $0945                     ; 17 + callee T
@@ -102,7 +135,10 @@ inc a                          ; 4 T
 dec c                          ; 4 T
 call poll_index                ; 17 + callee T
 out (c),l                      ; 12 T
-ret                            ; 10 T</pre></td>
+ret                            ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -111,7 +147,10 @@ The update-pointer helper at `$0953` uses the same idea for R18/R19, then select
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; L0953: 377 T, all probes ready
+<td>
+
+```asm
+; L0953: 377 T, all probes ready
 ld a,012h                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
 out (c),h                      ; 12 T
@@ -126,8 +165,14 @@ in a,(c)                       ; 12 T
 rla                            ; 4 T
 jr nc,L0967                    ; 12 taken / 7 not taken T
 inc c                          ; 4 T
-ret                            ; 10 T</pre></td>
-<td><pre>; L0953: 323 T, all probes ready
+ret                            ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; L0953: 323 T, all probes ready
 ld a,012h                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
 out (c),h                      ; 12 T
@@ -143,7 +188,10 @@ in a,(c)                       ; 12 T
 rla                            ; 4 T
 jr nc,L0967                    ; 12 taken / 7 not taken T
 inc c                          ; 4 T
-ret                            ; 10 T</pre></td>
+ret                            ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -154,7 +202,10 @@ The original calls L0953, which selects R31 and waits for data access, although 
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 908 T; copy duration and busy probes excluded
+<td>
+
+```asm
+; 908 T; copy duration and busy probes excluded
 L08D8:
 push af                        ; 11 T
 call L0953                     ; 17 + callee T
@@ -173,8 +224,14 @@ ld a,01eh                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
 pop af                         ; 10 T
 out (c),a                      ; 12 T
-ret                            ; 10 T</pre></td>
-<td><pre>; 700 T; copy duration and busy probes excluded
+ret                            ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; 700 T; copy duration and busy probes excluded
 L08D8:
 push af                        ; 11 T
 ld a,18                        ; 7 T
@@ -192,7 +249,10 @@ ld a,30                        ; 7 T
 call wait_select_vdc           ; 17 + callee T
 pop af                         ; 10 T
 out (c),a                      ; 12 T
-ret                            ; 10 T</pre></td>
+ret                            ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -205,7 +265,10 @@ The fill path must verify the update pointer because early VDC hardware may stop
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 263 T before comparison; then variable repair iterations
+<td>
+
+```asm
+; 263 T before comparison; then variable repair iterations
 push hl                        ; 11 T
 ld a,012h                      ; 7 T
 call wait_select_vdc           ; 17 + callee T
@@ -223,8 +286,14 @@ call L0953                     ; 17 + callee T
 pop bc                         ; 10 T
 out (c),b                      ; 12 T
 inc hl                         ; 6 T
-jr L08A0                       ; 12 T</pre></td>
-<td><pre>; 207 T before comparison; then variable repair iterations
+jr L08A0                       ; 12 T
+```
+
+</td>
+<td>
+
+```asm
+; 207 T before comparison; then variable repair iterations
 ex de,hl                       ; 4 T
 ld a,18                        ; 7 T
 call wait_select_vdc           ; 17 + callee T
@@ -243,7 +312,10 @@ pop af                         ; 10 T
 out (c),a                      ; 12 T
 ld b,a                         ; 4 T
 inc hl                         ; 6 T
-jr check_fill                  ; 12 T</pre></td>
+jr check_fill                  ; 12 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -258,7 +330,10 @@ The original shifts both planes backward one cell at a time through the Z80, rep
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; per-cell CPU read/write loop in both planes
+<td>
+
+```asm
+; per-cell CPU read/write loop in both planes
 call cursor_address_80         ; 17 + callee T
 ld hl,0004fh                   ; 10 T
 add hl,de                      ; 11 T
@@ -297,8 +372,14 @@ or c                           ; 4 T
 jr nz,L07AD                    ; 12 taken / 7 not taken T
 ld hl,(02411h)                 ; 16 T
 L07C7:
-jp L0905                       ; 10 T</pre></td>
-<td><pre>; VDC copies; one-cell and zero-cell special cases
+jp L0905                       ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; VDC copies; one-cell and zero-cell special cases
 call cursor_address_80         ; 17 + callee T
 dec a                          ; 4 T
 jp z,L0905                     ; 10 T
@@ -329,7 +410,10 @@ call wait_select_vdc           ; 17 + callee T
 pop de                         ; 10 T
 out (c),d                      ; 12 T
 ld hl,($2411)                  ; 16 T
-jp L0905                       ; 10 T</pre></td>
+jp L0905                       ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -346,7 +430,10 @@ At `$0702`, `CALL L08B0` becomes `CALL screen_move`; each CALL instruction itsel
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 8 two-plane chunks; L08D8 entered 16 times
+<td>
+
+```asm
+; 8 two-plane chunks; L08D8 entered 16 times
 L08B0:
 ld a,b                         ; 4 T
 and a                          ; 4 T
@@ -380,8 +467,14 @@ ex de,hl                       ; 4 T
 pop hl                         ; 10 T
 add hl,bc                      ; 11 T
 call L08FE                     ; 17 + callee T
-pop af                         ; 10 T</pre></td>
-<td><pre>; one stream per plane; L08D8 entered twice
+pop af                         ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; one stream per plane; L08D8 entered twice
 screen_or_short:
 jp z,L08C2                     ; 10 T
 screen_move:
@@ -412,7 +505,10 @@ jr z,stream_done               ; 12 taken / 7 not taken T
 out (c),a                      ; 12 T
 stream_done:
 pop de                         ; 10 T
-ret                            ; 10 T</pre></td>
+ret                            ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -423,7 +519,10 @@ Delete-line needs a variable length, `1840 − cursor_address`. A zero high byte
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 87 T before CALL, then 17 T + helper + 10 T JP
+<td>
+
+```asm
+; 87 T before CALL, then 17 T + helper + 10 T JP
 ld hl,00050h                   ; 10 T
 add hl,de                      ; 11 T
 ex de,hl                       ; 4 T
@@ -436,8 +535,14 @@ ld c,l                         ; 4 T
 pop hl                         ; 10 T
 ex de,hl                       ; 4 T
 call L08B0                     ; 17 + callee T
-jp L0705                       ; 10 T</pre></td>
-<td><pre>; 62 T before CALL, then 17 T + helper + 10 T JP
+jp L0705                       ; 10 T
+```
+
+</td>
+<td>
+
+```asm
+; 62 T before CALL, then 17 T + helper + 10 T JP
 ld hl,1840                     ; 10 T
 sbc hl,de                      ; 15 T
 ld b,h                         ; 4 T
@@ -447,7 +552,10 @@ add hl,de                      ; 11 T
 ld a,b                         ; 4 T
 or a                           ; 4 T
 call screen_or_short           ; 17 + callee T
-jp L0705                       ; 10 T</pre></td>
+jp L0705                       ; 10 T
+```
+
+</td>
 </tr></tbody>
 </table>
 
@@ -460,7 +568,10 @@ This change supplies the space needed by the stream driver. The original has ele
 <table>
 <thead><tr><th>Original Commodore ROM</th><th>Optimized ROM</th></tr></thead>
 <tbody><tr>
-<td><pre>; 130 bytes; 511 T setup/CALL overhead, excluding callees
+<td>
+
+```asm
+; 130 bytes; 511 T setup/CALL overhead, excluding callees
 ld hl,03800h                   ; 10 T
 ld bc,00400h                   ; 10 T
 ld d,000h                      ; 7 T
@@ -504,8 +615,14 @@ call L08B0                     ; 17 + callee T
 ld hl,02400h                   ; 10 T
 ld de,03c00h                   ; 10 T
 ld bc,003f8h                   ; 10 T
-call L08B0                     ; 17 + callee T</pre></td>
-<td><pre>; 89 bytes of interpreter/data; 1,930 T dispatch overhead
+call L08B0                     ; 17 + callee T
+```
+
+</td>
+<td>
+
+```asm
+; 89 bytes of interpreter/data; 1,930 T dispatch overhead
 ld hl,font_ops                 ; 10 T
 font_op:
 ld e,(hl)                      ; 7 T
@@ -530,7 +647,7 @@ call font_dispatch             ; 17 + callee T
 pop hl                         ; 10 T
 inc hl                         ; 6 T
 ld a,l                         ; 4 T
-cp font_ops_end &amp; $ff          ; 7 T
+cp font_ops_end & $ff          ; 7 T
 jr nz,font_op                  ; 12 taken / 7 not taken T
 jr $0648                       ; 12 T
 font_dispatch:
@@ -549,7 +666,10 @@ font_record 0,$400,$3800
         font_record $3800,8,$21c0
         font_record $3810,$18,$21e0
         font_record $3c00,$3f8,$2400
-font_ops_end:</pre></td>
+font_ops_end:
+```
+
+</td>
 </tr></tbody>
 </table>
 
