@@ -11,12 +11,12 @@ The largest gains are in **editing and scrolling on the 80-column VDC screen**. 
 | Workload | Measured reduction in cycles | Throughput vs. original ROM |
 | --- | ---: | ---: |
 | Print 1,024 characters through BDOS, official May 1987 CP/M | **1.55%** | **1.016×** |
-| Mixed terminal editing, same official CP/M | **44.35%** | **1.80×** |
+| Mixed terminal editing, same official CP/M | **44%** | **1.80×** |
 | Clear user screen, VDC 16/64 KiB | **6.62–7.69%** | **1.07–1.08×** |
-| Scroll up one line, VDC 16/64 KiB | **28.14–29.39%** | **1.39–1.42×** |
-| Delete line, VDC 16/64 KiB | **25.94–26.27%** | **1.35–1.36×** |
-| Insert line, VDC 16/64 KiB | **16.89–17.55%** | **1.20–1.21×** |
-| Insert character, VDC 16/64 KiB | **77.54–77.83%** | **4.45–4.51×** |
+| Scroll up one line, VDC 16/64 KiB | **28–29%** | **1.39–1.42×** |
+| Delete line, VDC 16/64 KiB | **25–26%** | **1.35–1.36×** |
+| Insert line, VDC 16/64 KiB | **16–17%** | **1.20–1.21×** |
+| Insert character, VDC 16/64 KiB | **77%** | **4.45–4.51×** |
 
 Every comparison uses the unmodified Commodore ROM as its baseline. The first two rows use official CP/M in VICE; the individual VDC commands use FastCPM in Z64K, averaging 32 calls. The ranges cover the two VDC memory configurations, not all cursor positions. These are terminal workload gains; they do not imply the same gain for computation or disk I/O.
 

@@ -48,10 +48,10 @@ https://github.com/ytmytm/c128-z80-rom-optimized
 | Workload | Original cycles | Optimized cycles | Fewer cycles |
 | --- | ---: | ---: | ---: |
 | Print 1,024 characters through BDOS | 3,837,632 | 3,778,228 | 1.55% |
-| Mixed terminal editing | 261,723 | 145,654 | 44.35% |
+| Mixed terminal editing | 261,723 | 145,654 | 44% |
 | Clear user screen | 19,561.7 | 18,265.8 | 6.62% |
-| Scroll up one line | 19,925.6 | 14,070.2 | 29.39% |
-| Insert character | 28,316.4 | 6,358.8 | 77.54% |
+| Scroll up one line | 19,925.6 | 14,070.2 | 29% |
+| Insert character | 28,316.4 | 6,358.8 | 77% |
 
 All rows compare with the original Commodore ROM. The first two use official
 May 1987 CP/M under VICE; the last three use FastCPM under Z64K with 16 KiB VDC
