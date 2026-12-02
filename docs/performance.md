@@ -60,4 +60,4 @@ ESC T clears the line tail; ESC Y clears the user screen; ESC R deletes a line; 
 
 [16 KiB original](results/vdc-original-16.json) · [16 KiB optimized](results/vdc-optimized-16.json) · [64 KiB original](results/vdc-original-64.json) · [64 KiB optimized](results/vdc-optimized-64.json)
 
-`make benchmark-z64k Z64K_JAR=...` recreates these reports plus screenshots in `build/`. Raw planar/interleaved-copy experiments are retained in the reports for research; neither experimental layout is shipped. Physical VDC timing has not been measured. Historical incremental comparisons in [z80-rom.md](z80-rom.md) retain their older BIOS and previous-patch baselines and must not be added to these gains.
+`make benchmark-z64k Z64K_JAR=...` recreates these reports plus screenshots in `build/`. Raw planar/interleaved-copy experiments are retained in the reports for research; neither experimental layout is shipped. Physical VDC timing has not been measured.

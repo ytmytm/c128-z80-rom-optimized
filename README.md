@@ -62,6 +62,6 @@ The checked matrix covers official Commodore CP/M 1985, German 1986, May 1987, t
 - Compact font-initialization description makes room without changing generated glyphs.
 - Build assertions preserve fixed entry addresses and the CPU-switch trampoline.
 
-[Before/after code and cycle counts](docs/changes.md) · [Performance](docs/performance.md) · [Original source reconstruction](docs/provenance.md) · [Historical investigation](docs/z80-rom.md) · [Release notes](RELEASE-NOTES.md)
+[Before/after code and cycle counts](docs/changes.md) · [Performance](docs/performance.md) · [Original source reconstruction](docs/provenance.md) · [Release notes](RELEASE-NOTES.md)
 
-The CP/M disk BIOS remains in [c128-cpm](https://github.com/ytmytm/c128-cpm). Its boot-device selection and RAM-disk changes are separate from these ROM optimizations. Commodore ROMs, OS fixtures and vendored tools retain their respective copyrights; see [third-party notices](THIRD-PARTY.md).
+Disk-BIOS boot-device selection and RAM-disk changes are separate from these ROM optimizations. The additional integration fixture and relevant BIOS caller references are bundled in this repository; no external development checkout is required. Commodore ROMs, OS fixtures and vendored tools retain their respective copyrights; see [third-party notices](THIRD-PARTY.md).

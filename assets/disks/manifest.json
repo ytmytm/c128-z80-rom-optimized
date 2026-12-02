@@ -37,7 +37,7 @@
   },
   {
     "file": "integrated.d71",
-    "url": "c128-cpm production BIOS at 2ee0723; frozen reference, no runtime dependency",
+    "url": "Bundled fixture from a private CP/M integration build; no external checkout required",
     "sha256": "92afd48f755569efe889a11f3b79e388d484de33f25743fafc8e64cff500334e",
     "size": 349696
   }

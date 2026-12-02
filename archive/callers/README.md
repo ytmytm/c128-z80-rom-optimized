@@ -1,1 +1,1 @@
-These disk-BIOS source files are frozen caller references from c128-cpm at 2ee0723. They document the ROM service ABI, CPU handoff and fixed screen layout, and are not compiled by this ROM project. The disk BIOS is maintained separately.
+These bundled disk-BIOS sources are frozen caller references from a private development build. They document the ROM service ABI, CPU handoff and fixed screen layout, and are not compiled by this ROM project. They are included here so readers can inspect the callers without access to the original development repository.

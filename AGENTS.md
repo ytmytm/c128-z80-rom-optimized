@@ -8,3 +8,4 @@
 - For performance changes run `make benchmark` and `make benchmark-z64k Z64K_JAR=...`. Compare identical OS, emulator, drive and workload with original vs optimized ROM. Headline results use unmodified official Commodore CP/M; incremental historical gains are secondary evidence.
 - Update docs/changes.md, compatibility.md, performance.md and the release notes with shipped changes and their provenance. Do not claim universal hardware coverage from emulator tests.
 - A suspect archival dump belongs in quarantine until boot correctness is demonstrated independently of the optimization. Do not guess native KERNAL repairs.
+- Keep published documentation self-contained: link to bundled references or public upstreams, not private development history. Use the current recorded reports for performance figures.
