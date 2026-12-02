@@ -18,6 +18,12 @@ The seven fixtures are stock 1985, stock German 1986, stock May 1987, stock 1581
 
 `make test-runtime` checks VRAM editing, block copy/fill, short-fill recovery, font output and workload regressions. `make test-z64k` checks actual rendered VDC pixels, all screen bytes, delete-line boundaries and short-fill repair on 16/64 KiB configurations. An incorrect-stride negative control must produce different pixels.
 
+## Loaded CP/M BIOS: return the 8502 to 1 MHz
+
+Physical CP/M testing on a 256 KiB SRAM C128 established that the **disk-loaded 8502 BIOS must select 1 MHz before returning control to the Z80**. Leaving `$D030=1` (2 MHz) caused a startup hang or reset. Writing `$D030=0` immediately before the BIOS exit's `JMP $FFD6` restored operation on that machine. The 8502 may use 2 MHz while servicing a command, but must restore 1 MHz before the handoff, including alternate exit paths.
+
+This requirement belongs to the BIOS loaded from the CP/M disk, rather than the Z80 ROM patch. The [bundled BIOS caller reference](../archive/callers/FAST8502.ASM) shows the exit sequence. The hardware result establishes the required exit state; the underlying electrical or clock-timing mechanism was not determined.
+
 ## Excluded Swiss dump
 
 Zimmers `kernal.swiss.325172-02.bin` has four single-bit differences in its Z80 window, including `CPM+.SYS` becoming `BPM+.SYS` and an OUT instruction becoming IN. Replacing only those bytes with the canonical **unoptimized** Z80 still fails to reach the BIOS entry in the same boot test. Replacing the complete Z80 window by the optimized version also fails. The surrounding native ROM differs from valid Swiss revision 01, so a four-byte repair is insufficient evidence of a usable complete ROM.
